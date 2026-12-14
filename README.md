@@ -57,6 +57,30 @@ npm test
 }
 ```
 
+### اجرای مستقیم روی Node.js به صورت Streamable HTTP (برای Codex، ChatGPT و سرور/VPS)
+
+```bash
+npm install
+npm run build
+npm run start:http
+```
+
+اندپوینت به‌صورت پیش‌فرض روی `http://0.0.0.0:3000/mcp` (و وضعیت سلامت روی `/health`) بالا می‌آید (قابل تنظیم با `PORT` و `HOST`).
+
+#### اتصال در Codex (`~/.codex/config.toml`)
+
+```toml
+[mcp_servers.inoor-hadith]
+url = "http://127.0.0.1:3000/mcp"
+```
+
+#### اتصال در ChatGPT (Developer Mode / Custom MCP) یا Antigravity
+
+آدرس اندپوینت HTTPS سرور خود (مثلاً روی VPS، Docker، لیارا یا تانل لوکال) را به صورت `https://your-domain.com/mcp` وارد کنید.
+
+> **نکته درباره Cloudflare Workers (`npm run deploy:cf`):**
+> فایل‌های `src/worker.ts` و `cloudflare.config.ts` برای استقرار روی Cloudflare Workers در ریپو آماده شده‌اند (`https://inoor-hadith-mcp.cjz7qte2ubqs.workers.dev/mcp`)؛ اما در تست زنده مشخص شد سرور `hadith.inoor.ir` به درخواست‌های خروجی از لبه Cloudflare خطای `HTTP 522` می‌دهد. بنابراین برای استفاده عملیاتی، اجرای نسخه Node HTTP (`npm run start:http`) روی سرور/VPS (ترجیحاً با IP ایران) یا اجرای لوکال `stdio`/`http` توصیه می‌شود.
+
 ### اجرای لوکال در Antigravity (`~/.gemini/config/mcp_config.json`)
 
 ```json
